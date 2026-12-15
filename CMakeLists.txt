@@ -54,7 +54,7 @@ set(LIBFP_QX_COMPONENTS
 
 include(OB/FetchQx)
 ob_fetch_qx(
-    REF "v0.7.2"
+    REF "e8c57fc08c8010ca532fa8a800b19ffd12f5228b"
     COMPONENTS
         ${LIBFP_QX_COMPONENTS}
 )
