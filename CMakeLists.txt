@@ -1,23 +1,27 @@
 #================= Project Setup ==========================
 
 # CMake
-cmake_minimum_required(VERSION 3.23.0...3.26.0)
+cmake_minimum_required(VERSION 3.23.0...3.31.0)
 
 # Project
 # NOTE: DON'T USE TRAILING ZEROS IN VERSIONS
 project(libfp
-    VERSION 0.6.2.2
+    VERSION 0.6.3
     LANGUAGES CXX
     DESCRIPTION "C++ support library for Flashpoint Archive"
 )
 
 # Get helper scripts
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchOBCMake.cmake)
-fetch_ob_cmake("v0.4.2")
+fetch_ob_cmake("v0.4.3")
 
 # Initialize project according to standard rules
 include(OB/Project)
-ob_standard_project_setup(NAMESPACE "Fp")
+ob_standard_project_setup(
+    NAMESPACE "Fp"
+    ORGANIZATION "Flashpoint Archive"
+    DOMAIN "flashpointarchive"
+)
 
 # Configuration options
 option(BUILD_SHARED_LIBS "Build shared libraries." OFF) # Redundant due to OB, but explicit
@@ -54,7 +58,7 @@ set(LIBFP_QX_COMPONENTS
 
 include(OB/FetchQx)
 ob_fetch_qx(
-    REF "v0.7.2"
+    REF "v0.7.3"
     COMPONENTS
         ${LIBFP_QX_COMPONENTS}
 )
@@ -86,5 +90,5 @@ endif()
 #====================== CPack ==============================
 
 include(OB/Packaging)
-ob_standard_project_package(VENDOR "oblivioncth")
+ob_standard_project_package(VENDOR "${PROJECT_ORGANIZATION}")
 

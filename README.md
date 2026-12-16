@@ -2,10 +2,10 @@
 
 A C++ interface for instances of [Flashpoint Archive](https://flashpointarchive.org/)
 
-[![Dev Builds](https://github.com/oblivioncth/libfp/actions/workflows/build-project.yml/badge.svg?branch=dev)](https://github.com/oblivioncth/libfp/actions/workflows/build-project.yml)
+[![Dev Builds](https://github.com/FlashpointProject/libfp/actions/workflows/build-project.yml/badge.svg?branch=dev)](https://github.com/FlashpointProject/libfp/actions/workflows/build-project.yml)
 
 ## WIP
-Currently this library exists explicitly for use with [CLIFp](https://github.com/oblivioncth/CLIFp) and [FIL](https://github.com/oblivioncth/FIL), and as such its feature set has been implemented sporadically as needed and is largely incomplete. Therefore, there is no documentation available for the interface at this time given it is not ready for general purpose use. That being said, given its bareness and somewhat simplistic nature, you can get a sense of how to use its API by reviewing the code directly if you so desire.
+Currently this library exists explicitly for use with [CLIFp](https://github.com/FlashpointProject/CLIFp) and [FIL](https://github.com/FlashpointProject/FIL), and as such its feature set has been implemented sporadically as needed and is largely incomplete. Therefore, there is no documentation available for the interface at this time given it is not ready for general purpose use. That being said, given its bareness and somewhat simplistic nature, you can get a sense of how to use its API by reviewing the code directly if you so desire.
 
 ## Source
 
@@ -24,7 +24,7 @@ Currently this library exists explicitly for use with [CLIFp](https://github.com
 
 ## Pre-built Releases/Artifacts
 
-Releases and some workflows currently provide builds of libfp in various combinations of platforms and compilers. View the repository [Actions](https://github.com/oblivioncth/libfp/actions) or [Releases](https://github.com/oblivioncth/libfp/releases) to see examples.
+Releases and some workflows currently provide builds of libfp in various combinations of platforms and compilers. View the repository [Actions](https://github.com/FlashpointProject/libfp/actions) or [Releases](https://github.com/FlashpointProject/libfp/releases) to see examples.
 
 
 ### Details
