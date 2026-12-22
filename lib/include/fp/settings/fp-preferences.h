@@ -31,7 +31,7 @@ struct FP_FP_EXPORT AppPathOverride
 
 struct FP_FP_EXPORT GameDataSource
 {
-    QList<QString> arguments;
+    QStringList arguments;
     QString name;
     QString type;
 };

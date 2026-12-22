@@ -35,6 +35,43 @@ QX_JSON_STRUCT_OUTSIDE(Fp::GameDataSource,
     type
 );
 
+QX_JSON_MEMBER_OVERRIDE(Fp::GameDataSource, arguments,
+    static Qx::JsonError fromJson(QStringList& arguments, const QJsonValue& jv)
+    {
+        /* This value is supposed to be a json-array[json-string], but in some releases it was just a string
+         * (and preseumably should have been a one element array), so we need to account for both possibilities.
+         * This is the same workaround used in fp-services for ServerDaemon aliases, see the TODOs there for more
+         * context.
+         */
+        if(jv.isArray())
+        {
+            QStringList aliasList;
+            auto err = QxJsonPrivate::standardParse<QStringList>(aliasList, jv);
+            arguments = aliasList;
+            return err;
+        }
+        else if(jv.isString())
+        {
+            QString alias;
+            auto err = QxJsonPrivate::standardParse<QString>(alias, jv);
+            arguments = !alias.isNull() ?  QStringList({alias}) : QStringList();
+            return err;
+        }
+        else // TODO: Make private accessor to type conversion error
+        {
+            return Qx::JsonError(QxJsonPrivate::ERR_CONV_TYPE.arg(QxJsonPrivate::typeString<QJsonArray>()), Qx::JsonError::TypeMismatch)
+            .withContext(QxJson::Array());
+        }
+    }
+
+    static QJsonArray toJson(const QStringList& arguments)
+    {
+        Q_UNUSED(arguments);
+        qFatal("Never used.");
+        return {};
+    }
+)
+
 QX_JSON_STRUCT_OUTSIDE(Fp::GameMetadataSource,
     baseUrl,
     name

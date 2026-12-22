@@ -32,7 +32,15 @@ QX_JSON_MEMBER_OVERRIDE(Fp::ServerDaemon, aliases,
     static Qx::JsonError fromJson(std::optional<QStringList>& aliases, const QJsonValue& jv)
     {
         /* This requires manual conversion because we always want the result to be an optional
-         * list, but sometimes the aliases entry in JSON is a single string instead of an array
+         * list, but sometimes the aliases entry in JSON is a single string instead of an array.
+         *
+         * TODO: See if theres a way to add this as built-in opt-in behavior via Qx. Not sure any kind
+         * of "annotation" (i.e. type like std::optional or some kind of macro) is feasible outside of
+         * a special one when using the extended JSON_STRUCT macro with per member macros (and even then it
+         * would require significant changes to the underlying handling for that macro). It may be more feasible
+         * to keep using a member override like this, but add QxJson namespaced helpers for common tasks (like
+         * doing single T as array always, e.g. QxJson::parseAsArray() or something) that user code can call to
+         * massively reduce boilerplate. This would also be used for the following todo.
          */
 
 
@@ -61,6 +69,9 @@ QX_JSON_MEMBER_OVERRIDE(Fp::ServerDaemon, aliases,
 
     static QJsonArray toJson(const std::optional<QStringList>& aliases)
     {
+        // TODO: Maybe make a helper macro in qx-json that basically does this, called something like QX_JSON_UNUSED_OVERRIDE(),
+        // or possibly even specific ones like QX_JSON_UNUSED_TO_JSON and QX_UNUSED_FROMJSON that take the parameter type arguments
+        // and then define the whole function for you.
         Q_UNUSED(aliases);
         qFatal("Never used.");
         return {};
