@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.23.0...3.31.0)
 # Project
 # NOTE: DON'T USE TRAILING ZEROS IN VERSIONS
 project(libfp
-    VERSION 0.6.3
+    VERSION 0.6.3.1
     LANGUAGES CXX
     DESCRIPTION "C++ support library for Flashpoint Archive"
 )
